@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B2B" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="PELICAN VICE — a sun-soaked coastal bicycle crime comedy. Steal bikes, outrun the Bicycle Patrol and bank the haul in Port Fresco. Sun's out. Bikes out." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PELICAN VICE — Port Fresco</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23FFF4DC'/%3E%3Ccircle cx='50' cy='50' r='41' fill='%23FF3D7F'/%3E%3Crect x='9' y='47' width='82' height='17' fill='%23FFD35C'/%3E%3Cpath d='M4 64C18 56 31 56 44 64C57 72 72 72 86 64L96 100H4Z' fill='%230F6F77'/%3E%3Cpath d='M25 94C25 80 28 70 33 62C27 55 26 43 33 34C39 26 51 22 60 26C65 29 66 36 64 41C61 46 56 49 52 51C48 55 45 60 44 65C41 74 40 84 40 94Z' fill='%23FFF4DC' stroke='%230B1B2B' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M57 26C71 22 88 25 97 32C101 35 102 40 98 44C96 41 93 40 89 40C76 42 64 44 54 45C52 40 53 32 57 26Z' fill='%23FF8A18' stroke='%230B1B2B' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='36' r='5' fill='%230B1B2B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <style>
+    /* Critical first-paint guards (before the stylesheet finishes). */
+    html, body { margin: 0; background: #0B1B2B; }
+    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #ui-root { position: fixed; inset: 0; pointer-events: none; }
+    #boot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0B1B2B; color: #FFF4DC; }
+    html.booted #boot, #boot.boot-out { opacity: 0; visibility: hidden; pointer-events: none; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-slaNxco7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DP8IvEiB.css">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PELICAN VICE · 鹈鹕风云 — 海边偷单车" />
+  <meta property="og:description" content="海边城市偷单车、甩警察、存赃款的小游戏。点开就能玩，手机/电脑都行。Sun's out. Bikes out." />
+  <meta property="og:image" content="https://nyxk7.github.io/pelican-vice/cover.jpg" />
+  <meta property="og:url" content="https://nyxk7.github.io/pelican-vice/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PELICAN VICE · 鹈鹕风云" />
+  <meta name="twitter:description" content="海边偷单车、甩警察、存赃款的小游戏，点开就能玩。" />
+  <meta name="twitter:image" content="https://nyxk7.github.io/pelican-vice/cover.jpg" />
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Pelican Vice game view"></canvas>
+  <div id="ui-root"></div>
+
+  <!-- Minimal warm-up shell: emblem + wordmark only. Fades on html.game-ready, a pelican:ready event, or after ~1.4 s. No title screen, no buttons. -->
+  <div id="boot" role="status" aria-live="polite" aria-label="Pelican Vice is warming up">
+    <div class="boot-inner">
+      <svg class="boot-mark" viewBox="0 0 200 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="boot-disc"><circle cx="86" cy="88" r="56"/></clipPath>
+          <linearGradient id="boot-sea" x1="0" y1="98" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#18C9C0"/><stop offset=".42" stop-color="#0F9A9C"/><stop offset=".72" stop-color="#0F6F77"/><stop offset="1" stop-color="#0B1B2B"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M15.3 55A78 78 0 0 1 156.7 55" stroke="#FF3D7F" stroke-width="3.2" opacity=".92"/>
+          <path d="M21.7 58A71 71 0 0 1 150.3 58" stroke="#FF6B5E" stroke-width="3.2"/>
+          <path d="M28 61A64 64 0 0 1 144 61" stroke="#FFD35C" stroke-width="3.2"/>
+        </g>
+        <circle cx="86" cy="88" r="60" fill="#FFF4DC"/>
+        <g clip-path="url(#boot-disc)">
+          <rect x="24" y="26" width="124" height="130" fill="#FF3D7F"/>
+          <rect x="24" y="58" width="124" height="20" fill="#FF6B5E"/>
+          <rect x="24" y="78" width="124" height="22" fill="#FFD35C"/>
+          <rect x="24" y="99" width="124" height="8" fill="#FFF4DC"/>
+          <path d="M16 102C30 94 46 94 60 102C74 110 88 110 102 102C116 94 130 94 144 102L156 160L16 160Z" fill="url(#boot-sea)"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M20 110C32 104 44 104 56 110S78 116 90 110S112 104 124 110S146 116 158 110" stroke="#7FE3C4" stroke-width="2.6" opacity=".9"/>
+            <path d="M22 121C34 115 46 115 58 121S80 127 92 121S114 115 126 121S148 127 158 121" stroke="#FFF4DC" stroke-width="2.2" opacity=".55"/>
+            <path d="M24 132C36 126 48 126 60 132S82 138 94 132S116 126 128 132S148 138 158 132" stroke="#FFD35C" stroke-width="2.2" opacity=".5"/>
+          </g>
+          <g fill="#FFD35C">
+            <rect x="112" y="105" width="12" height="3" rx="1.5"/>
+            <rect x="114" y="111" width="9" height="2.6" rx="1.3"/>
+            <rect x="116" y="117" width="7" height="2.2" rx="1.1"/>
+          </g>
+        </g>
+        <circle cx="86" cy="88" r="56.5" fill="none" stroke="#0B1B2B" stroke-width="4"/>
+        <g stroke="#0B1B2B" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M56 66C47 58 43 48 45 38C54 45 62 49 70 51Z" fill="#7FE3C4"/>
+          <path d="M44 164C44 144 48 128 54 114C44 104 42 86 52 72C60 60 78 54 92 61C100 66 102 75 98 83C94 91 86 95 80 97C74 103 70 109 68 115C64 129 62 146 62 164Z" fill="#FFF4DC"/>
+          <path d="M96 88C96 106 110 121 132 122C152 123 172 109 185 91L168 88C146 92 120 94 96 88Z" fill="#FFB23E"/>
+          <path d="M92 62C114 56 148 60 178 70C188 73 193 80 187 89C184 84 179 83 171 83C146 85 120 89 98 92C94 84 91 74 92 62Z" fill="#FF8A18"/>
+          <path d="M48 110C54 106 61 106 67 110L65 124C59 120 52 122 46 127Z" fill="#7FE3C4"/>
+          <path d="M48 120C38 116 28 117 19 124C29 125 36 131 40 140C44 132 47 125 48 120Z" fill="#7FE3C4"/>
+        </g>
+        <circle cx="76" cy="73" r="7.4" fill="#0B1B2B"/>
+        <circle cx="78.6" cy="70.4" r="2.5" fill="#FFF4DC"/>
+      </svg>
+      <div class="boot-word" aria-hidden="true">
+        <span style="display:block;font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:clamp(42px,8.5vh,68px);line-height:.92;letter-spacing:1.5px;color:#FFF4DC;transform:skewX(-7deg);text-shadow:4px 4px 0 #FF3D7F, 7px 7px 0 #0B1B2B;-webkit-text-stroke:0;">PELICAN VICE</span>
+      </div>
+      <div class="boot-tag">PORT FRESCO · SUN'S OUT. BIKES OUT.</div>
+      <div class="boot-load"><i></i><i></i><i></i><span>WARMING UP THE PROMENADE</span></div>
+      <p class="boot-fallback">The promenade is taking the scenic route. Give it a moment or reload the page.</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-card">
+      <div>
+        <strong>PELICAN VICE</strong>
+        The sun's out, the bikes are out, but JavaScript is off. Enable it to ride the promenade.
+      </div>
+    </div>
+  </noscript>
+
+  <script>
+    // Boot shell: fade out immediately when Lead marks the first frame ready (html.game-ready),
+    // on a pelican:ready event, or after a short fallback so nothing ever blocks gameplay.
+    (function () {
+      var root = document.documentElement;
+      var boot = document.getElementById('boot');
+      if (!boot) return;
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        boot.classList.add('boot-out');
+        root.classList.add('booted');
+        setTimeout(function () { if (boot && boot.parentNode) boot.parentNode.removeChild(boot); }, 650);
+      }
+      if (root.classList.contains('game-ready') || /[?&]noboot=1/.test(location.search)) {
+        finish();
+        return;
+      }
+      try {
+        var mo = new MutationObserver(function () {
+          if (root.classList.contains('game-ready')) { mo.disconnect(); finish(); }
+        });
+        mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('pelican:ready', finish, { once: true });
+      } catch (e) { /* older browsers: timeout fallback below still runs */ }
+      setTimeout(finish, 7000);
+      // If the game still hasn't started after a while, show a gentle hint instead of a silent wait.
+      setTimeout(function () {
+        if (!done && boot && !root.classList.contains('game-ready')) boot.classList.add('is-stalled');
+      }, 12000);
+    })();
+  </script>
+<!-- Boot diagnostics for the hosted / single-file build.
+     If the page is opened inside a restricted in-app preview (e.g. WeChat's local HTML viewer), or on a
+     browser without WebGL2, or the game fails to boot, show a friendly explanation instead of a frozen
+     "warming up" poster. Injected by scripts/build-pages.mjs and scripts/build-single.mjs. -->
+<script data-pelican-diagnostics>
+(function () {
+  var READY_TIMEOUT_MS = 9000;
+  var done = false;
+  function q(sel) { return document.querySelector(sel); }
+  function overlay(title, bodyHtml, detail) {
+    if (done) return;
+    var el = document.getElementById('pv-help');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pv-help';
+      el.setAttribute('role', 'alert');
+      el.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#341d45,#0B1B2B 72%);color:#FFF4DC;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;text-align:center;overflow:auto;');
+      el.innerHTML = '<div style="max-width:600px">'
+        + '<div style="font:900 clamp(28px,8vw,46px)/1 Impact,\'Arial Narrow\',sans-serif;letter-spacing:1px;color:#FFD35C;transform:skewX(-6deg);text-shadow:3px 3px 0 #FF3D7F">PELICAN VICE</div>'
+        + '<div data-pv-title style="margin:20px 0 10px;font-size:20px;font-weight:800;line-height:1.35"></div>'
+        + '<div data-pv-body style="font-size:15px;line-height:1.75;opacity:.94"></div>'
+        + '<div data-pv-detail style="margin-top:12px;font-size:11px;line-height:1.5;opacity:.55;word-break:break-word"></div>'
+        + '<div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+        + '<button type="button" data-pv-reload style="cursor:pointer;padding:11px 20px;border-radius:999px;border:0;background:#FFD35C;color:#0B1B2B;font-weight:800;font-size:14px">重新加载</button>'
+        + '<button type="button" data-pv-copy style="cursor:pointer;padding:11px 20px;border-radius:999px;border:2px solid #FFF4DC;background:transparent;color:#FFF4DC;font-weight:700;font-size:14px">复制链接</button>'
+        + '</div>'
+        + '<div style="margin-top:16px;font-size:12px;opacity:.6">SUN\'S OUT. BIKES OUT. · PORT FRESCO</div>'
+        + '</div>';
+      document.body.appendChild(el);
+      el.querySelector('[data-pv-reload]').addEventListener('click', function () { location.reload(); });
+      el.querySelector('[data-pv-copy]').addEventListener('click', function () {
+        var btn = this;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(location.href).then(function () { btn.textContent = '已复制'; }, function () { btn.textContent = '复制失败，请手动复制地址栏'; });
+          } else { btn.textContent = '请手动复制地址栏链接'; }
+        } catch (e) { btn.textContent = '请手动复制地址栏链接'; }
+      });
+    }
+    el.querySelector('[data-pv-title]').textContent = title;
+    el.querySelector('[data-pv-body]').innerHTML = bodyHtml;
+    el.querySelector('[data-pv-detail]').textContent = detail || '';
+    var boot = document.getElementById('boot');
+    if (boot) boot.style.display = 'none';
+  }
+  function friendly(reason) {
+    overlay('这个浏览器还跑不起来',
+      '游戏需要 <b>WebGL2</b> 和 JavaScript。<br>请点右上角 <b>···</b> → <b>在浏览器中打开</b>，用 <b>Chrome / Edge / Safari</b> 打开本页；<br>或者把链接复制到电脑浏览器里玩。<br><span style="opacity:.8">（微信/QQ 的“文件预览”只显示静态页面，不会运行游戏；本地 HTML 文件也一样。）</span>',
+      reason || '');
+  }
+  // 1) WebGL2 capability probe (also catches in-app previews that strip WebGL).
+  try {
+    var c = document.createElement('canvas');
+    var gl = c.getContext('webgl2');
+    if (!gl) { friendly('WebGL2 不可用（常见于微信/QQ 内置预览、旧版浏览器或省电/无痕模式）'); return; }
+    try { var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) {}
+  } catch (e) { friendly('WebGL2 检测失败：' + String(e && e.message || e)); return; }
+
+  // 2) Runtime errors should explain, not freeze on the warm-up poster.
+  window.addEventListener('error', function (ev) {
+    if (done) return;
+    if (!ev || !ev.message) return; // ignore resource 404s; only uncaught JS errors
+    overlay('加载遇到问题',
+      '请点右上角 <b>···</b> → <b>在浏览器中打开</b>，用 Chrome / Edge / Safari 再试一次；<br>如果仍然不行，把下面这行错误发给我。',
+      (ev.message || '') + ' @ ' + (ev.filename || '') + ':' + (ev.lineno || ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (ev) {
+    if (done) return;
+    overlay('加载遇到问题',
+      '请点右上角 <b>···</b> → <b>在浏览器中打开</b>，用 Chrome / Edge / Safari 再试一次；<br>如果仍然不行，把下面这行错误发给我。',
+      String(ev && ev.reason || '').slice(0, 300));
+  });
+
+  // 3) If nothing is ready after the timeout, explain how to open it properly.
+  var startedAt = Date.now();
+  var iv = setInterval(function () {
+    if (window.__PELICAN_READY__) {
+      done = true; clearInterval(iv);
+      var el = document.getElementById('pv-help'); if (el && el.parentNode) el.parentNode.removeChild(el);
+      return;
+    }
+    if (Date.now() - startedAt >= READY_TIMEOUT_MS) {
+      clearInterval(iv);
+      if (!done) overlay('加载比预期慢',
+        '如果一直停在这里：请点右上角 <b>···</b> → <b>在浏览器中打开</b>，用 <b>Chrome / Edge / Safari</b> 打开；<br>或者换电脑浏览器打开。',
+        'WebGL2 可用，但游戏在 ' + Math.round(READY_TIMEOUT_MS / 1000) + ' 秒内没有启动（可能是内置浏览器限制或设备性能不足）。');
+    }
+  }, 400);
+})();
+</script>
+
+</body>
+</html>
